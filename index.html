@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gulora – Handmade With Love</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#fff5f7',
+              100: '#ffe6ec',
+              200: '#ffccd9',
+              300: '#ffa3bc',
+              400: '#f57598',
+              500: '#e04f78',
+            },
+            lavender: {
+              50: '#faf7ff',
+              100: '#f2ebff',
+              200: '#e6d7ff',
+              300: '#d0b5ff',
+              400: '#b38aff',
+              500: '#915ef0',
+            },
+            cream: {
+              50: '#fffdfb',
+              100: '#fcf6ee',
+              200: '#f5ebdc',
+              300: '#e8d8c2',
+            },
+            cocoa: '#4a3b3c',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            cursive: ['Pacifico', 'cursive'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(224, 79, 120, 0.14)',
+            card: '0 12px 35px -12px rgba(74, 59, 60, 0.09)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffdfb;
+      color: #4a3b3c;
+    }
+
+    .font-cursive {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Soft floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-alt {
+      animation: floatAlt 6s ease-in-out infinite;
+    }
+
+    /* Customizer textured pouch card */
+    .pouch-texture {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
+      background-size: 10px 10px;
+      background-position: 0 0, 5px 5px;
+    }
+
+    /* Product filter fade */
+    .product-card {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px -14px rgba(224, 79, 120, 0.2);
+    }
+
+    /* WhatsApp pulse */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: waPulse 2.2s infinite;
+    }
+
+    /* Custom active filter tab */
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f57598, #b38aff);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(224, 79, 120, 0.45);
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-blush-200 selection:text-cocoa">
+
+  <!-- Announcement Strip -->
+  <div class="bg-gradient-to-r from-blush-200 via-lavender-200 to-blush-200 text-cocoa text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <i class="fa-solid fa-sparkles text-blush-500 mr-1.5"></i>
+    Ramzan Special Live! Free Delivery on Orders Above <strong>Rs. 1,500</strong> &bull; DM <strong>@gulora</strong>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header id="navbar" class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-blush-100/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-200 to-lavender-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="18" r="10" fill="#f57598"/>
+              <circle cx="45" cy="27" r="10" fill="#ffa3bc"/>
+              <circle cx="40" cy="43" r="10" fill="#b38aff"/>
+              <circle cx="24" cy="43" r="10" fill="#d0b5ff"/>
+              <circle cx="19" cy="27" r="10" fill="#ffccd9"/>
+              <circle cx="32" cy="31" r="8" fill="#ffe28a"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-cursive text-2xl sm:text-3xl text-blush-500 tracking-wide">Gulora</span>
+            <p class="text-[10px] tracking-widest uppercase text-cocoa/60 -mt-1 font-medium">Handmade With Love</p>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cocoa/80">
+          <a href="#home" class="hover:text-blush-500 transition">Home</a>
+          <a href="#catalog" onclick="setFilterFromNav('keychains')" class="hover:text-blush-500 transition">Keychains</a>
+          <a href="#customizer" class="hover:text-blush-500 transition">Ramzan Tasbeeh</a>
+          <a href="#offers" class="hover:text-blush-500 transition">Offers</a>
+          <a href="#contact" class="hover:text-blush-500 transition">Contact</a>
+        </nav>
+
+        <!-- Desktop WhatsApp CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openWhatsAppGeneral()" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-blush-400 to-lavender-400 hover:from-blush-500 hover:to-lavender-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-soft transition transform hover:scale-[1.03]">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            Order Now
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-blush-50 text-blush-500 flex items-center justify-center hover:bg-blush-100 transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-blush-100">
+        <div class="flex flex-col gap-2 text-sm font-medium text-cocoa/85">
+          <a href="#home" class="px-3 py-2 rounded-xl hover:bg-blush-50 mobile-link">Home</a>
+          <a href="#catalog" onclick="setFilterFromNav('keychains')" class="px-3 py-2 rounded-xl hover:bg-blush-50 mobile-link">Keychains</a>
+          <a href="#customizer" class="px-3 py-2 rounded-xl hover:bg-blush-50 mobile-link">Ramzan Tasbeeh</a>
+          <a href="#offers" class="px-3 py-2 rounded-xl hover:bg-blush-50 mobile-link">Offers</a>
+          <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-blush-50 mobile-link">Contact</a>
+          <button onclick="openWhatsAppGeneral()" class="mt-2 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blush-400 to-lavender-400 text-white font-semibold px-5 py-2.5 rounded-full shadow-soft">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            WhatsApp Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-blush-50 via-cream-50 to-lavender-50 py-14 sm:py-20 lg:py-24">
+    <!-- Decorative blobs -->
+    <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 bg-blush-200/45 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 bg-lavender-200/50 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur px-4 py-1.5 rounded-full border border-blush-200 text-xs sm:text-sm font-medium text-blush-500 shadow-sm mb-5">
+            <i class="fa-solid fa-heart text-blush-400"></i>
+            Forever Flowers that Never Fade
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-tight">
+            Handmade With Love –
+            <span class="font-cursive font-normal text-blush-500 block mt-1">Cute, Colorful, Unique</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-cocoa/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Discover aesthetic pipe-cleaner flower keychains, customizable Ramzan digital tasbeeh counters, and charming fabric rose bouquets crafted to brighten every gift &amp; bag charm.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-lavender-500 text-white font-semibold px-8 py-3.5 rounded-full shadow-soft transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-bag-shopping"></i>
+              Shop Now
+            </a>
+            <a href="#customizer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-lavender-50 text-lavender-500 border-2 border-lavender-200 font-semibold px-8 py-3.5 rounded-full shadow-sm transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-moon"></i>
+              Ramzan Collection
+            </a>
+          </div>
+
+          <!-- Mini Highlights -->
+          <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-cocoa/70">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center"><i class="fa-solid fa-gift text-xs"></i></span>
+              Custom Gift Cards
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-lavender-100 text-lavender-500 flex items-center justify-center"><i class="fa-solid fa-truck-fast text-xs"></i></span>
+              Free Delivery Rs. 1500+
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-cream-200 text-cocoa flex items-center justify-center"><i class="fa-solid fa-star text-xs text-amber-500"></i></span>
+              100% Handmade
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Aesthetic Showcase Grid -->
+        <div class="grid grid-cols-2 gap-4 sm:gap-5 max-w-md mx-auto lg:max-w-none">
+          <!-- Card 1: Lavender Daisy -->
+          <div class="animate-float bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-card border border-lavender-100">
+            <div class="aspect-square rounded-2xl bg-gradient-to-br from-lavender-100 to-blush-50 flex items-center justify-center mb-3">
+              <img
+      src="butterfly.jpg"
+      alt="Featured handmade bouquet"
+      class="w-full h-full object-cover"
+    />
+            </div>
+            <p class="font-semibold text-sm text-cocoa">Butterfly magic keychain</p>
+            <p class="text-xs text-blush-500 font-semibold">Rs. 150</p>
+          </div>
+
+          <!-- Card 2: Ramzan Tasbeeh -->
+          <div class="animate-float-alt mt-6 bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-card border border-blush-100">
+  <div class="aspect-square rounded-2xl bg-gradient-to-br from-cream-100 to-blush-100 overflow-hidden mb-3">
+    <img
+      src="tasbeeh.jpg"
+      alt="Ramzan Tasbeeh"
+      class="w-full h-full object-cover"
+    />
+  </div>
+  <p class="font-semibold text-sm text-cocoa">Ramzan Tasbeeh</p>
+  <p class="text-xs text-blush-500 font-semibold">From Rs. 450</p>
+</div>
+
+          <!-- Card 3: Cherry Pom-pom -->
+          <div class="animate-float-alt bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-card border border-blush-100">
+            <div class="aspect-square rounded-2xl bg-gradient-to-br from-blush-100 to-cream-100 flex items-center justify-center mb-3">
+              <img
+      src="cherry-keychain.jpg"
+      alt="Featured handmade bouquet"
+      class="w-full h-full object-cover"
+    />
+            </div>
+            <p class="font-semibold text-sm text-cocoa">cherry cute keychain</p>
+            <p class="text-xs text-blush-500 font-semibold">Rs. 150</p>
+          </div>
+
+          <!-- Card 4: Fabric Rose Bouquet -->
+          <div class="animate-float mt-4 bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-card border border-cream-200">
+            <div class="aspect-square rounded-2xl bg-gradient-to-br from-cream-100 to-lavender-50 flex items-center justify-center mb-3">
+              <img
+      src="tulip-bouquet.jpg"
+      alt="Featured handmade bouquet"
+      class="w-full h-full object-cover"
+    />
+            </div>
+            <p class="font-semibold text-sm text-cocoa">Tulip</p>
+            <p class="text-xs text-blush-500 font-semibold">Rs. 250</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="catalog" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-semibold tracking-widest uppercase text-lavender-500 bg-lavender-50 px-3.5 py-1 rounded-full">Our Handmade Collection</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-cocoa">
+          Shop Cute &amp; Aesthetic <span class="font-cursive font-normal text-blush-500">Creations</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-cocoa/70">Forever flowers that never fade, personalized Ramzan tasbeeh counters, and gift-ready bouquets.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium border border-blush-200 bg-blush-50 text-cocoa hover:bg-blush-100 transition" data-filter="all">
+          All Products
+        </button>
+        <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-blush-200 bg-blush-50 text-cocoa hover:bg-blush-100 transition" data-filter="keychains">
+          Flower Keychains
+        </button>
+        <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-blush-200 bg-blush-50 text-cocoa hover:bg-blush-100 transition" data-filter="tasbeeh">
+          Ramzan Tasbeeh Counters
+        </button>
+        <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-blush-200 bg-blush-50 text-cocoa hover:bg-blush-100 transition" data-filter="bouquets">
+          Bouquets
+        </button>
+      </div>
+
+      <!-- Products Grid (Rendered via JS) -->
+      <div id="productGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Tasbeeh Counter Customizer (Ramzan Special) -->
+  <section id="customizer" class="py-16 sm:py-24 bg-gradient-to-br from-lavender-50 via-cream-50 to-blush-50 relative overflow-hidden">
+    <div class="pointer-events-none absolute top-10 right-10 w-64 h-64 bg-blush-200/35 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-10 left-10 w-72 h-72 bg-lavender-200/40 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-blush-500 bg-white px-4 py-1.5 rounded-full shadow-sm border border-blush-100">
+          <i class="fa-solid fa-moon"></i> Ramzan Special Customizer
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-cocoa">
+          Design Your <span class="font-cursive font-normal text-blush-500">Tasbeeh Counter</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-cocoa/75">
+          Personalize a card-style digital tasbeeh counter keychain for yourself, family, or bulk Ramzan gifts.
+        </p>
+      </div>
+
+      <div class="bg-white/90 backdrop-blur rounded-[2rem] shadow-card border border-white p-6 sm:p-10 grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Live Preview Mockup -->
+        <div class="flex flex-col items-center justify-center">
+          <div class="w-full max-w-sm rounded-3xl bg-gradient-to-br from-cream-100 to-blush-50 border border-blush-100 p-8 flex flex-col items-center justify-center relative">
+            <span class="absolute top-4 left-4 text-[11px] font-semibold uppercase tracking-wider bg-white/90 px-3 py-1 rounded-full text-cocoa/70 shadow-sm">
+              Live Preview
+            </span>
+
+            <!-- Keychain Ring -->
+            <div class="w-9 h-9 rounded-full border-4 border-amber-300 shadow-sm -mb-2 z-10"></div>
+            <div class="w-2.5 h-5 bg-amber-300 rounded-sm -mb-1 z-10"></div>
+
+            <!-- Textured Pouch / Card Frame -->
+            <div id="previewFrame" class="w-56 h-80 rounded-3xl pouch-texture shadow-2xl p-5 flex flex-col items-center justify-between border-2 border-white/25 transition-colors duration-300" style="background-color: #6b1d2f;">
+              <!-- Top Label -->
+              <div class="text-center">
+                <p class="text-[10px] tracking-[0.22em] uppercase text-white/75 font-medium">Ramzan Kareem</p>
+                <div class="w-12 h-0.5 bg-amber-200/70 mx-auto mt-1 rounded-full"></div>
+              </div>
+
+              <!-- Digital Tasbeeh Counter Body -->
+              <div id="previewCounter" class="w-32 h-40 rounded-[1.75rem] shadow-xl p-3 flex flex-col items-center justify-between border transition-colors duration-300" style="background-color: #f8fafc; border-color: #e2e8f0;">
+                <div class="w-24 h-10 rounded-xl bg-[#c9d6c5] border border-black/15 shadow-inner flex items-center justify-end px-2.5">
+                  <span class="font-mono text-xl font-bold tracking-widest text-slate-800">0033</span>
+                </div>
+                <div class="w-14 h-14 rounded-full bg-black/5 border-2 border-black/10 shadow-inner flex items-center justify-center">
+                  <div id="previewMainBtn" class="w-11 h-11 rounded-full shadow-md transition-colors duration-300" style="background-color: #e2e8f0;"></div>
+                </div>
+                <div class="flex items-center justify-between w-full px-3">
+                  <span class="text-[7px] uppercase tracking-wider font-semibold opacity-60" id="previewResetText">Reset</span>
+                  <div class="w-3.5 h-3.5 rounded-full bg-slate-400/70 border border-black/10"></div>
+                </div>
+              </div>
+
+              <!-- Custom Name / Text -->
+              <div class="w-full text-center px-2">
+                <p id="previewCustomText" class="font-cursive text-base sm:text-lg leading-snug text-amber-100 drop-shadow-sm break-words">
+                  Gifted by Aisha
+                </p>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-cocoa/60 text-center">
+              *Final product comes neatly packed in a clear gift sleeve.
+            </p>
+          </div>
+        </div>
+
+        <!-- Customization Controls -->
+        <div class="space-y-6">
+          <!-- Frame / Pouch Color -->
+          <div>
+            <label class="block text-sm font-semibold text-cocoa mb-2.5">
+              1. Select Pouch / Card Frame Color
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="selectFrameColor('Maroon', '#6b1d2f', '#fef3c7')" data-frame="Maroon" class="frame-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-blush-400 bg-blush-50 text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-[#6b1d2f] border border-black/10"></span> Maroon
+              </button>
+              <button type="button" onclick="selectFrameColor('Black', '#232328', '#fde68a')" data-frame="Black" class="frame-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-[#232328] border border-black/10"></span> Black
+              </button>
+              <button type="button" onclick="selectFrameColor('Cream', '#efe4d2', '#5b3a29')" data-frame="Cream" class="frame-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-[#efe4d2] border border-black/10"></span> Cream
+              </button>
+            </div>
+          </div>
+
+          <!-- Counter Color -->
+          <div>
+            <label class="block text-sm font-semibold text-cocoa mb-2.5">
+              2. Select Digital Counter Color
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="selectCounterColor('White', '#f8fafc', '#e2e8f0', '#334155')" data-counter="White" class="counter-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-blush-400 bg-blush-50 text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-slate-50 border border-gray-300"></span> White
+              </button>
+              <button type="button" onclick="selectCounterColor('Red', '#c93448', '#a32334', '#ffe4e6')" data-counter="Red" class="counter-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-[#c93448] border border-black/10"></span> Red
+              </button>
+              <button type="button" onclick="selectCounterColor('Black', '#1f2937', '#111827', '#e5e7eb')" data-counter="Black" class="counter-opt flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-sm font-medium transition">
+                <span class="w-5 h-5 rounded-full bg-[#1f2937] border border-black/10"></span> Black
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Name / Label -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="customNameInput" class="block text-sm font-semibold text-cocoa">
+                3. Custom Name / Text <span class="text-xs font-normal text-blush-500">(+Rs. 100)</span>
+              </label>
+              <span class="text-xs text-cocoa/50">Max 26 chars</span>
+            </div>
+            <input
+              type="text"
+              id="customNameInput"
+              maxlength="26"
+              value="Gifted by Aisha"
+              placeholder="e.g., Gifted by Sara..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-blush-100 focus:border-blush-400 focus:outline-none bg-blush-50/40 text-cocoa placeholder:text-cocoa/40 text-sm transition"
+            />
+          </div>
+
+          <!-- Quantity for Bulk Discount note -->
+          <div class="flex items-center justify-between bg-cream-100 rounded-2xl p-4 border border-cream-200">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-cocoa/60">Estimated Price</p>
+              <div class="flex items-baseline gap-2">
+                <span id="customPriceDisplay" class="text-3xl font-bold text-blush-500">Rs. 600</span>
+                <span id="priceBreakdown" class="text-xs text-cocoa/65">(Base Rs. 500 + Name Rs. 100)</span>
+              </div>
+              <p class="text-[11px] text-lavender-500 font-medium mt-0.5">
+                <i class="fa-solid fa-tag mr-1"></i> Bulk gift discount available on 5+ pieces!
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blush-500 text-xl">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+          </div>
+
+          <!-- Order Custom Button -->
+          <button type="button" onclick="orderCustomTasbeeh()" class="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-green-200 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            Order Custom Tasbeeh via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mega Offers Section -->
+  <section id="offers" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold tracking-widest uppercase text-blush-500 bg-blush-50 px-3.5 py-1 rounded-full">Don't Miss Out</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-cocoa">
+          Gulora <span class="font-cursive font-normal text-blush-500">Mega Offers</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-cocoa/70">Sweet deals crafted especially for our lovely customers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Offer 1 -->
+        <div class="rounded-3xl bg-gradient-to-br from-blush-50 to-blush-100/70 p-6 border border-blush-200/70 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-blush-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">First 10 Orders Get FREE Mini Keychain</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Be among our first 10 shoppers and receive a cute handmade mini charm on the house!</p>
+        </div>
+
+        <!-- Offer 2 -->
+        <div class="rounded-3xl bg-gradient-to-br from-lavender-50 to-lavender-100/70 p-6 border border-lavender-200/70 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-lavender-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Mystery Box Only Rs. 120</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Love surprises? Grab a mini Gulora mystery treat packed with handmade happiness.</p>
+        </div>
+
+        <!-- Offer 3 -->
+        <div class="rounded-3xl bg-gradient-to-br from-cream-100 to-amber-50 p-6 border border-cream-200 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-amber-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">15% OFF Every Friday 6-9 PM Only</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Set your reminders! Enjoy a flat 15% discount during our Friday Happy Hours.</p>
+        </div>
+
+        <!-- Offer 4 -->
+        <div class="rounded-3xl bg-gradient-to-br from-rose-50 to-blush-100/60 p-6 border border-blush-200/60 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-rose-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-tags"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Buy 2 Get 1 FREE</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Mix &amp; match your favorite flower keychains—more blooms, more smiles for less!</p>
+        </div>
+
+        <!-- Offer 5 -->
+        <div class="rounded-3xl bg-gradient-to-br from-purple-50 to-lavender-100/60 p-6 border border-lavender-200/60 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-purple-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Matching Bestie Sets Available</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Twin with your best friend using our coordinated pastel flower &amp; cherry charm sets.</p>
+        </div>
+
+        <!-- Offer 6 -->
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 p-6 border border-emerald-100 shadow-sm hover:shadow-soft transition">
+          <div class="w-12 h-12 rounded-2xl bg-white text-emerald-500 flex items-center justify-center text-xl shadow-sm mb-4">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Free Delivery Above Rs. 1500</h3>
+          <p class="text-sm text-cocoa/70 mt-1.5">Fill your cart with handmade goodies and enjoy doorstep delivery at zero extra cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us & Testimonials -->
+  <section class="py-16 sm:py-20 bg-gradient-to-b from-cream-50 to-blush-50/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-cocoa">
+          Why You'll Love <span class="font-cursive font-normal text-blush-500">Gulora</span>
+        </h2>
+      </div>
+
+      <!-- 3 Pillars -->
+      <div class="grid md:grid-cols-3 gap-6 mb-14">
+        <div class="bg-white rounded-3xl p-7 text-center shadow-card border border-blush-100">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Handmade With Love</h3>
+          <p class="text-sm text-cocoa/70 mt-2">Every petal, knot, and gift card is carefully handcrafted with attention to tiny details.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 text-center shadow-card border border-lavender-100">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-lavender-100 text-lavender-500 flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Perfect for Gifts &amp; Bag Charms</h3>
+          <p class="text-sm text-cocoa/70 mt-2">Ideal for birthdays, Ramzan giveaways, tote bags, keys, and thoughtful surprises.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 text-center shadow-card border border-cream-200">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-cream-200 text-cocoa flex items-center justify-center text-2xl mb-4">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <h3 class="font-bold text-lg text-cocoa">Support Small Business</h3>
+          <p class="text-sm text-cocoa/70 mt-2">Every order supports a growing local creator spreading joy through cozy handmade art.</p>
+        </div>
+      </div>
+
+      <!-- Cute Testimonials -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/90 rounded-3xl p-6 border border-blush-100 shadow-sm">
+          <div class="flex text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-cocoa/80 italic">"The lavender daisy keychain looks so adorable on my tote bag! Packaging was super aesthetic too."</p>
+          <p class="mt-4 text-xs font-semibold text-blush-500">— Hira K.</p>
+        </div>
+
+        <div class="bg-white/90 rounded-3xl p-6 border border-lavender-100 shadow-sm">
+          <div class="flex text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-cocoa/80 italic">"Ordered 6 customized Ramzan tasbeeh counters with family names. Everyone loved the maroon &amp; cream combo!"</p>
+          <p class="mt-4 text-xs font-semibold text-lavender-500">— Ayesha M.</p>
+        </div>
+
+        <div class="bg-white/90 rounded-3xl p-6 border border-cream-200 shadow-sm">
+          <div class="flex text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-sm text-cocoa/80 italic">"Bought matching pom-pom cherry sets for me and my bestie. Super cute quality and fast WhatsApp ordering!"</p>
+          <p class="mt-4 text-xs font-semibold text-blush-500">— Zainab S.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-white border-t border-blush-100 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-blush-100">
+        <!-- Brand Info -->
+        <div>
+          <span class="font-cursive text-3xl text-blush-500">Gulora</span>
+          <p class="text-sm text-cocoa/70 mt-3 max-w-xs">
+            Handmade With Love. Forever flowers, customized Ramzan tasbeeh counters, and cute gifts crafted to make every moment special.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-cocoa mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-cocoa/75">
+            <li><a href="#home" class="hover:text-blush-500 transition">Home</a></li>
+            <li><a href="#catalog" class="hover:text-blush-500 transition">Shop Collection</a></li>
+            <li><a href="#customizer" class="hover:text-blush-500 transition">Ramzan Tasbeeh Customizer</a></li>
+            <li><a href="#offers" class="hover:text-blush-500 transition">Mega Offers</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <h4 class="font-bold text-cocoa mb-3">Order &amp; Connect</h4>
+          <p class="text-sm text-cocoa/75 mb-4">
+            Tap WhatsApp to place your order directly with Gulora:
+          </p>
+          <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            Order on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-cocoa/60">
+        &copy; <span id="currentYear"></span> Gulora – Handmade With Love. Crafted with pastel dreams.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button
+    onclick="openWhatsAppGeneral()"
+    aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center transition transform hover:scale-110"
+  >
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // =========================================================================
+    // EASY CONFIGURATION: Change your WhatsApp number here (with country code)
+    // =========================================================================
+    const WHATSAPP_NUMBER = '03343469144';
+
+    // Product Data (Tasbeeh & Matching Sets with Friends kept; others replaced)
+    const products = [
+      {
+        id: 1,
+        name: 'cherry cute keychain',
+        category: 'keychains',
+        price: 150,
+        priceText: 'Rs. 150',
+        desc: 'Soft chenille petals with a cute handmade finish. Forever flower that never fades!',
+        bg: 'from-lavender-100 to-blush-50',
+        image: 'cherry-keychain.jpg'
+      },
+        
+              
+      {
+        id: 2,
+        name: 'Butterfly magic keychain',
+        category: 'keychains',
+        price: 150,
+        priceText: 'Rs. 150',
+        desc: 'Cheerful pastel charm accented with a dainty pearl bead center for your keys or bag.',
+        bg: 'from-amber-50 to-cream-100',
+        image: 'butterfly.jpg'
+      },
+      {
+        id: 3,
+        name: 'Mini tulip bouquet keychain',
+        category: 'keychains',
+        price: 200,
+        priceText: 'Rs. 200',
+        desc: 'Dreamy pastel 6-petal handmade piece crafted for aesthetic bag charms.',
+        bg: 'from-sky-50 to-lavender-100',
+       image: 'tulip-bouquet.jpg'
+      },
+      {
+        id: 4,
+        name: 'Bow keychain',
+        category: 'keychains',
+        price: 150,
+        priceText: 'Rs. 150',
+        desc: 'Sweet handmade bow charm for keys, pouches, and aesthetic bag straps.',
+        bg: 'from-blush-100 to-rose-50',
+        image: 'bow.jpg'
+      },
+      {
+        id: 5,
+        name: 'Plush flower keychain',
+        category: 'keychains',
+        price: 200,
+        priceText: 'Rs. 200',
+        desc: 'Soft textured handmade bloom for everyday keys and tote bags.',
+        bg: 'from-cream-100 to-rose-50',
+        image: 'plush.jpg'
+      },
+      {
+        id: 6,
+        name: 'Matching Set with Friends',
+        category: 'keychains',
+        price: 300,
+        priceText: 'Rs. 300',
+        desc: 'Coordinated handmade flower charms for besties & friends—perfect twin gift set!',
+        bg: 'from-lavender-100 to-blush-100',
+        image: 'matching-bestie.jpg'
+      },
+      {
+        id: 7,
+        name: 'Tasbeeh Counter Card',
+        category: 'tasbeeh',
+        price: 450,
+        priceText: 'Rs. 450',
+        desc: 'Ramzan Special textured maroon pouch frame with digital tasbeeh counter. Bulk discounts available.',
+        bg: 'from-cream-100 to-rose-50',
+       image: 'tasbeeh.jpg'
+      },
+      
+      {
+        id: 9,
+        name: 'Sunflower',
+        category: 'bouquets',
+        price: 250,
+        priceText: 'Rs. 250',
+        desc: 'Handcrafted sunny bloom wrapped neatly for gifting and desk decor.',
+        bg: 'from-amber-50 to-cream-200',
+        image: 'sunflower.jpg'
+      },
+      {
+        id: 10,
+        name: 'Tulip',
+        category: 'bouquets',
+        price: 250,
+        priceText: 'Rs. 250',
+        desc: 'Hand-rolled pastel fabric tulip in clear aesthetic gift wrapping.',
+        bg: 'from-blush-50 to-lavender-50',
+        image: 'tulip.jpg'
+      },
+      {
+        id: 11,
+        name: 'Lily',
+        category: 'bouquets',
+        price: 300,
+        priceText: 'Rs. 300',
+        desc: 'Delicate handmade lily arrangement—a lasting keepsake for someone special.',
+        bg: 'from-rose-50 to-cream-100',
+        image: 'lily.jpg'
+      },
+      {
+        id: 12,
+        name: 'customized mirror',
+        category: 'bouquets',
+        price: 450,
+        priceText: 'Rs. 450',
+        desc: 'Aesthetic handmade pocket/gift mirror ready for birthdays, Ramzan, or keepsakes.',
+        bg: 'from-lavender-50 to-blush-100',
+        image: 'mirror.jpg'
+      }
+    ];
+
+    // Render Products
+   const productGrid = document.getElementById('productGrid');
+
+function renderProducts(filter = 'all') {
+  const filtered = filter === 'all'
+    ? products
+    : products.filter(p => p.category === filter);
+
+  productGrid.innerHTML = filtered.map(p => `
+    <div class="product-card bg-white rounded-3xl border border-blush-100/80 shadow-sm overflow-hidden flex flex-col">
+      <div class="relative h-52 w-full bg-gradient-to-br ${p.bg} overflow-hidden">
+        <img
+          src="${p.image}"
+          alt="${p.name}"
+          class="w-full h-full object-cover object-center block"
+        />
+      </div>
+
+      <div class="p-5 flex flex-col flex-grow">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-semibold text-cocoa text-base leading-snug">${p.name}</h3>
+          <span class="shrink-0 text-sm font-bold text-blush-500 bg-blush-50 px-2.5 py-1 rounded-full">${p.priceText}</span>
+        </div>
+
+        <p class="text-xs text-cocoa/70 mt-2 mb-5 flex-grow leading-relaxed">${p.desc}</p>
+
+        <button
+          onclick="orderProduct('${p.name.replace(/'/g, "\\'")}', '${p.priceText}')"
+          class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blush-400 to-lavender-400 hover:from-blush-500 hover:to-lavender-500 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-full shadow-sm transition"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderProducts();
+
+    // Filter Buttons Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    function setFilterFromNav(filterName) {
+      filterButtons.forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filterName);
+      });
+      renderProducts(filterName);
+    }
+
+    // Initial render
+    renderProducts('all');
+
+    // =========================================================================
+    // Interactive Tasbeeh Customizer Logic
+    // =========================================================================
+    const tasbeehState = {
+      frame: 'Maroon',
+      counter: 'White',
+      customText: 'Gifted by Aisha',
+      basePrice: 500,
+      nameFee: 100
+    };
+
+    const previewFrame = document.getElementById('previewFrame');
+    const previewCounter = document.getElementById('previewCounter');
+    const previewMainBtn = document.getElementById('previewMainBtn');
+    const previewResetText = document.getElementById('previewResetText');
+    const previewCustomText = document.getElementById('previewCustomText');
+    const customNameInput = document.getElementById('customNameInput');
+    const customPriceDisplay = document.getElementById('customPriceDisplay');
+    const priceBreakdown = document.getElementById('priceBreakdown');
+
+    function updatePrice() {
+      const hasName = tasbeehState.customText.trim().length > 0;
+      const total = tasbeehState.basePrice + (hasName ? tasbeehState.nameFee : 0);
+      customPriceDisplay.textContent = `Rs. ${total}`;
+      priceBreakdown.textContent = hasName
+        ? `(Base Rs. ${tasbeehState.basePrice} + Name Rs. ${tasbeehState.nameFee})`
+        : `(Base Price Rs. ${tasbeehState.basePrice})`;
+    }
+
+    function selectFrameColor(name, bgHex, textHex) {
+      tasbeehState.frame = name;
+      previewFrame.style.backgroundColor = bgHex;
+      previewCustomText.style.color = textHex;
+
+      document.querySelectorAll('.frame-opt').forEach(btn => {
+        const active = btn.dataset.frame === name;
+        btn.classList.toggle('border-blush-400', active);
+        btn.classList.toggle('bg-blush-50', active);
+        btn.classList.toggle('border-gray-200', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    function selectCounterColor(name, bgHex, btnHex, labelHex) {
+      tasbeehState.counter = name;
+      previewCounter.style.backgroundColor = bgHex;
+      previewCounter.style.borderColor = btnHex;
+      previewMainBtn.style.backgroundColor = btnHex;
+      previewResetText.style.color = labelHex;
+
+      document.querySelectorAll('.counter-opt').forEach(btn => {
+        const active = btn.dataset.counter === name;
+        btn.classList.toggle('border-blush-400', active);
+        btn.classList.toggle('bg-blush-50', active);
+        btn.classList.toggle('border-gray-200', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    customNameInput.addEventListener('input', (e) => {
+      tasbeehState.customText = e.target.value;
+      previewCustomText.textContent = e.target.value.trim() || 'Ramzan Mubarak';
+      updatePrice();
+    });
+
+    // =========================================================================
+    // WhatsApp Helpers
+    // =========================================================================
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function openWhatsAppGeneral() {
+      openWhatsApp('Salam Gulora! I would like to place an order. Please share details.');
+    }
+
+    function orderProduct(name, price) {
+      const msg = `Salam Gulora! I'd like to order:\n\n• Product: ${name}\n• Price: ${price}\n\nPlease confirm availability & delivery details.`;
+      openWhatsApp(msg);
+    }
+
+    function orderCustomTasbeeh() {
+      const hasName = tasbeehState.customText.trim().length > 0;
+      const total = tasbeehState.basePrice + (hasName ? tasbeehState.nameFee : 0);
+      const customLine = hasName ? tasbeehState.customText.trim() : 'No custom text';
+      const msg = `Salam Gulora! I'd like to order a Custom Ramzan Tasbeeh Counter:\n\n• Frame/Pouch Color: ${tasbeehState.frame}\n• Counter Color: ${tasbeehState.counter}\n• Custom Name/Text: ${customLine}\n• Total Price: Rs. ${total}\n\nPlease confirm my order!`;
+      openWhatsApp(msg);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Footer Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
